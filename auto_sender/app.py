@@ -185,8 +185,10 @@ class Caixa:
                 print(f"[ERRO] Falha ao publicar ({self.sensor_id}). Código: {info.rc}")
                 return
             self._imprimir(payload, texto)
+            
 
     def _imprimir(self, p: TelemetryPayload, texto: str):
+        print(f"\nPAYLOAD ENVIADO AO BROKER: {texto}\n")
         if self.args.verboso:
             print(f"[MQTT] {self.topico} | {texto}")
             return
